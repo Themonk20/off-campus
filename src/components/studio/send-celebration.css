@@ -1,0 +1,141 @@
+.design-gradient-flow {
+  background: linear-gradient(
+    130deg,
+    #FAF9F6 0%,
+    #F6EDFF 22%,
+    #DCD1FA 42%,
+    #9E89CE 58%,
+    #F8A66D 78%,
+    #FFEDE4 90%,
+    #27252C 100%
+  );
+  background-size: 320% 320%;
+  animation: gradientDrift 12s ease-in-out infinite alternate;
+}
+
+@keyframes gradientDrift {
+  0% { background-position: 0% 35%; }
+  50% { background-position: 65% 65%; }
+  100% { background-position: 25% 15%; }
+}
+
+.envelope-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.envelope-box {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: #FFFFFF;
+  border: 3px solid #27252C;
+  border-radius: 0px;
+  overflow: hidden;
+  transition:
+    width 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    height 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.8s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease;
+}
+
+.envelope-box.is-compact {
+  width: min(360px, 90vw);
+  height: 230px;
+  border-radius: 18px;
+}
+
+.envelope-box.is-folding {
+  transform: scale(0.55) rotate(-8deg);
+  opacity: 0;
+}
+
+.plane-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plane-actor {
+  position: absolute;
+  opacity: 0;
+  transform: scale(0.45) rotate(-18deg);
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease;
+}
+
+.plane-actor.is-visible {
+  opacity: 1;
+  transform: scale(1) rotate(-12deg);
+}
+
+.plane-actor.is-flying.plane-1 {
+  animation: planeFly1 1.45s cubic-bezier(0.28, 0.08, 0.22, 1) forwards;
+}
+.plane-actor.is-flying.plane-2 {
+  animation: planeFly2 1.55s cubic-bezier(0.28, 0.08, 0.22, 1) 0.08s forwards;
+}
+.plane-actor.is-flying.plane-3 {
+  animation: planeFly3 1.5s cubic-bezier(0.28, 0.08, 0.22, 1) 0.05s forwards;
+}
+.plane-actor.is-flying.plane-4 {
+  animation: planeFly4 1.6s cubic-bezier(0.28, 0.08, 0.22, 1) 0.12s forwards;
+}
+.plane-actor.is-flying.plane-5 {
+  animation: planeFly5 1.4s cubic-bezier(0.28, 0.08, 0.22, 1) 0.06s forwards;
+}
+
+@keyframes planeFly1 {
+  0% { opacity: 1; transform: translate(0, 0) rotate(-25deg) scale(1); }
+  75% { opacity: 1; transform: translate(42vw, -36vh) rotate(-28deg) scale(0.72); }
+  100% { opacity: 0; transform: translate(62vw, -55vh) rotate(-30deg) scale(0.45); }
+}
+@keyframes planeFly2 {
+  0% { opacity: 1; transform: translate(0, 0) rotate(-145deg) scale(0.92); }
+  75% { opacity: 1; transform: translate(-40vw, -32vh) rotate(-142deg) scale(0.68); }
+  100% { opacity: 0; transform: translate(-60vw, -52vh) rotate(-140deg) scale(0.42); }
+}
+@keyframes planeFly3 {
+  0% { opacity: 1; transform: translate(0, 0) rotate(6deg) scale(0.95); }
+  75% { opacity: 1; transform: translate(44vw, 8vh) rotate(12deg) scale(0.7); }
+  100% { opacity: 0; transform: translate(64vw, 14vh) rotate(15deg) scale(0.45); }
+}
+@keyframes planeFly4 {
+  0% { opacity: 1; transform: translate(0, 0) rotate(38deg) scale(0.88); }
+  75% { opacity: 1; transform: translate(34vw, 34vh) rotate(42deg) scale(0.65); }
+  100% { opacity: 0; transform: translate(55vw, 56vh) rotate(45deg) scale(0.4); }
+}
+@keyframes planeFly5 {
+  0% { opacity: 1; transform: translate(0, 0) rotate(148deg) scale(0.9); }
+  75% { opacity: 1; transform: translate(-38vw, 30vh) rotate(145deg) scale(0.66); }
+  100% { opacity: 0; transform: translate(-60vw, 50vh) rotate(142deg) scale(0.42); }
+}
+
+.confirmation-card {
+  opacity: 0;
+  transform: translateY(18px) scale(0.97);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.confirmation-card.is-shown {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .design-gradient-flow, .plane-actor.is-flying { animation: none !important; }
+  .envelope-box, .plane-actor, .confirmation-card {
+    transition: none !important;
+  }
+}

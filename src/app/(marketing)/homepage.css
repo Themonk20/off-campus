@@ -1,0 +1,155 @@
+@font-face {
+  font-family: "Material Symbols Outlined";
+  font-display: block;
+  src: url("/fonts/material-symbols.woff2") format("woff2");
+}
+
+html:has(#main-content) {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+#top :focus-visible {
+  outline: 2px solid #6e569f;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 60;
+  inset: .75rem auto auto .75rem;
+  translate: 0 -170%;
+  border-radius: 6px;
+  background: var(--color-charcoal);
+  color: white;
+  padding: .6rem 1rem;
+}
+
+.skip-link:focus {
+  translate: 0;
+}
+
+.mobile-navigation[hidden] {
+  display: none;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  overflow: hidden;
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  line-height: 1;
+  font-feature-settings: "liga";
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.hero-graph-grid {
+  background-image:
+    linear-gradient(to right, rgb(232 229 225 / 70%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(232 229 225 / 70%) 1px, transparent 1px),
+    radial-gradient(circle, rgb(158 137 206 / 22%) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center top, center top, 20px 20px;
+  mask-image: radial-gradient(ellipse 80% 78% at 50% 42%, black 45%, transparent 100%);
+}
+
+.hero-sculpture-blend {
+  mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, black 68%, transparent 100%);
+}
+
+.mac-greeting {
+  max-width: calc(100% - 1rem);
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.ambient-levitate {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: levitate 6s ease-in-out infinite;
+}
+
+.ambient-levitate.float-note { animation-delay: -2.5s; }
+.ambient-levitate.float-pointer { animation-delay: -1.2s; }
+
+@keyframes levitate {
+  50% { transform: translateY(-8px); }
+}
+
+[id^="mac-eye-"] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+[id^="mac-pupil-"] {
+  transition: transform 80ms ease-out;
+}
+
+.touch-hint { display: none; }
+
+@media (hover: none) {
+  .pointer-hint { display: none; }
+  .touch-hint { display: inline; }
+}
+
+.offer-rain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.offer-letter {
+  position: absolute;
+  top: 0;
+  width: clamp(32px, 5vw, 55px);
+  opacity: 0;
+  animation: offer-fall cubic-bezier(.25, .46, .45, .94) both;
+}
+
+@keyframes offer-fall {
+  0% { transform: translate3d(0, -100px, 0) rotate(-12deg); }
+  12%, 75% { opacity: 1; }
+  100% { transform: translate3d(var(--offer-sway), 110dvh, 0) rotate(18deg); opacity: 0; }
+}
+
+.preview-checkbox {
+  display: inline-grid;
+  width: 16px;
+  height: 16px;
+  place-items: center;
+  border: 1px solid #cac5ce;
+  border-radius: 4px;
+  vertical-align: middle;
+  background: white;
+}
+
+.preview-checkbox.is-checked {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+.preview-checkbox.is-checked::after {
+  content: "";
+  width: 8px;
+  height: 5px;
+  transform: rotate(-45deg) translateY(-1px);
+  border: solid white;
+  border-width: 0 0 2px 2px;
+}
+
+.footer-watermark {
+  font-size: 17.6vw;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(#main-content) { scroll-behavior: auto; }
+  .ambient-levitate { animation: none; }
+  .offer-rain { display: none; }
+  .mac-greeting, [id^="mac-pupil-"] { transition: none; }
+}
